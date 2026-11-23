@@ -1,5 +1,19 @@
 # Liv - first sketch
 class Host:
+    """
+    Purpose: Host is an owner of one or more listings in the city.
+
+    Parameters
+    ----------
+    host_id : int
+        Unique id of the host (the same as the id of its first place).
+    place : Place
+        The host's initial place.
+    city : City
+        The city the host belongs to.
+    profits : float, default 0
+        Money the host has available to bid to buy other places.
+    """
     def __init__(self, host_id, place, city, profits=0): # profits start at 0 by default <- could be interesting to start some hosts with much more
         self.host_id = host_id  # given by the city, so it matches place.host_id
         self.city = city
@@ -9,6 +23,11 @@ class Host:
         self.assets = set([place.place_id])  # set with the ids of the places that "self" owns. It starts with self's first place
 
     def update_profits(self):
+        """
+        This method adds this month's income from all owned places to self.profits
+        Income of one place = rate * occupancy
+        Returns nothing, since it only updates self.profits
+        """
         for pid in self.assets: # we loop over all places that self owns
             place = self.city.places[pid]  # works because place_id = position in city.places
             self.profits += place.rate * place.occupancy
@@ -21,6 +40,16 @@ class Host:
         opportunities = opportunities - self.assets  # remove the ones i already own
 
         # 2) I bid on every opportunity, that I can afford
+        """
+        Make bids for neighbouring places the host can afford with its profits
+
+        Returns
+        -------
+        bids : list of dict
+            One dict per bid with the keys place_id, seller_id, buyer_id, spread and bid_price. This will be used by the city's
+            approve_bids(bids)-method
+            Empty list if no bids.
+        """
         bids = []
         for pid in opportunities:
             place = self.city.places[pid]

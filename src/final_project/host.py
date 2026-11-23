@@ -8,6 +8,33 @@ class Host:
         self.area = place.area  # host's area = area of its initial place (1 of the 4 areas with different prices)
         self.assets = set([place.place_id])  # set with the ids of the places that "self" owns. It starts with self's first place
 
-# To do:
-    # Add my two methods - update_profits and make_bids
+    def update_profits(self):
+        for pid in self.assets: # we loop over all places that self owns
+            place = self.city.places[pid]  # works because place_id = position in city.places
+            self.profits += place.rate * place.occupancy
+
+    def make_bids(self):
+        # 1) opportunities = neighbours of all my places that i don't own (yet)
+        opportunities = set()  # a set, so that a place next to two of my places only counts one time (sets have no duplicates)
+        for pid in self.assets:
+            opportunities.update(self.city.places[pid].neighbours)  # update = add a whole list to the set
+        opportunities = opportunities - self.assets  # remove the ones i already own
+
+        # 2) I bid on every opportunity, that I can afford
+        bids = []
+        for pid in opportunities:
+            place = self.city.places[pid]
+            ask_price = place.price[max(place.price)]  # most recent sale price. place.price dictionary has steps as keys and corresponding value is
+            # the sales price at that step. We want value for last(=max) key, ie. sales price for last step
+
+            if self.profits >= ask_price:
+                bids.append({
+                    'place_id': pid,
+                    'seller_id': place.host_id,  # current owner, not the original one
+                    'buyer_id': self.host_id,
+                    'spread': self.profits - ask_price,  # how much more than the asking price i offer (for the same place, then the city's approve_bids(bids)-method will simply let the host with highest spread and thus bid (also = richest) win)
+                    'bid_price': self.profits  # i bid all my money (which is a rule we could look into changing, since very unrealistic)
+                })
+
+        return bids
     

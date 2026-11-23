@@ -1,0 +1,10 @@
+*.csv.gz
+*.csv
+
+.DS_Store
+
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+
+.vscode/

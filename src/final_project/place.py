@@ -40,4 +40,15 @@ class Place:
             
             self.rpice = {0: 900 * self.rate}
         
+    def update_occupancy(self):
+           
+           rates = []
+           for place in self.city.places:
+               if place.area == self.area:
+                   rates.append(place.rate)
+        mean_rate = sum(rates) / len (rates)
         
+        if self.rate > mean_rate:
+            self.occupancy = random.randint(5,15)
+        else:
+            self.occupancy = random.randint(10,20)

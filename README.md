@@ -25,7 +25,11 @@ Both are the detailed `listings.csv.gz` files. The September 2026 release is fro
 *Place `listings.csv.gz` from 29 Dec 2025 in `athens_2025-12` and `listings.csv.gz` from 23 Sep 2026 in `athens_2026-09`*
 
 
-### matching neighbourhood
+### New listings classification
+
+We do not know when a listing was created, so we use its first review as a proxy. A listing counts as new if its first review is after the December scrape (29 Dec 2025). Listings with no review yet cannot be dated and are left out, so this undercounts the newest listings in both zones alike.
+
+### Matching neighbourhood
 
 The freeze applies to Municipal Districts 1–3 of Athens, but each listing only shows its Inside Airbnb neighbourhood in the `neighbourhood_cleansed` column. We count a neighbourhood as inside the freeze zone only if the source below names it:
 
@@ -46,7 +50,7 @@ The freeze applies to Municipal Districts 1–3 of Athens, but each listing only
 
 Ομόνοια, Μετς, Άγιος Αρτέμιος and Μεταξουργείο are also named in the source but have no matching Inside Airbnb neighbourhood. All other neighbourhoods are kept as the non-freeze group, so the freeze-zone group is a conservative subset of the legal zone.
 
-### matching license
+### Matching license
 
 Each Athens listing shows one legal ID in the `license` column. We classify it by the format of the number, as defined by the Greek tax authority (AADE):
 

@@ -24,10 +24,27 @@ Both are the detailed `listings.csv.gz` files. The September 2026 release is fro
 
 *Place `listings.csv.gz` from 29 Dec 2025 in `athens_2025-12` and `listings.csv.gz` from 23 Sep 2026 in `athens_2026-09`*
 
+## Question
+
+Since 1 January 2025, no new short-term-rental registration numbers (AMA) can be issued in Municipal Districts 1–3 of Athens. While the freeze is in force, how do the listings entering and leaving central Athens differ in licence type from the rest of the city?
+
+## Verdict
+
+New listings entered the freeze zone at the same rate as the rest of Athens, but far more of them used tourism-business licences.
+
+- Per 100 December listings, 15.4 new listings appeared in the freeze zone and 15.6 in the rest of Athens.
+- New listings with an AMA were slightly less common in the zone (11.3 vs 13.7 per 100). The data cannot show whether these numbers were issued before the freeze or legally after it.
+- New listings with an ESL (tourism-business licence, not covered by the freeze) were about seven times more common in the zone (2.9 vs 0.4 per 100): 18.6% of the zone's new listings against 2.7% outside.
+- Fewer listings left the zone (12.8 vs 15.4 per 100), so the zone grew more: about +2.6 listings per 100 against +0.2 outside.
+- New listings without a licence were equally rare in both zones (0.6 vs 0.7 per 100), so missing licences are not a way around the freeze specific to the zone.
+
+In one sentence: the freeze limits new registration numbers, not new listings. New listings kept entering the centre at the same rate as elsewhere, and more of them came in with tourism-business licences.
 
 ### New listings classification
 
-We do not know when a listing was created, so we use its first review as a proxy. A listing counts as new if its first review is after the December scrape (29 Dec 2025). Listings with no review yet cannot be dated and are left out, so this undercounts the newest listings in both zones alike.
+A listing is **new** if its `id` is in September but not in December. It **left** if its `id` is in December but not in September.
+This does not need reviews, so no listing is dropped for having none.
+We save the ids before removing hotel rooms, so a listing that only changed its room type is not counted as new.
 
 ### Matching neighbourhood
 
@@ -62,6 +79,12 @@ Each Athens listing shows one legal ID in the `license` column. We classify it b
 
 Tourism businesses with an ESL do not receive an AMA. Listings with no licence or "Exempt" are kept as separate groups.
 
+**Limits:**
+- **Zone:** Inside Airbnb neighbourhoods do not follow district borders, and Airbnb shifts listing locations by up to 150 m. Some neighbourhoods counted as "Rest of Athens" (e.g. Akropoli, Zappeio) are probably inside the frozen districts, which makes the two zones look more alike.
+- **New by ID:** a listing hidden in December and active again in September counts as new, and one hidden in September counts as having left. December is low season and September high season, which makes this more likely, but both zones share the same dates.
+- **Licence:** self-reported by hosts. An AMA does not show when it was issued, so new listings with an AMA in the zone may use pre-freeze numbers or legal new ones (change of owner or manager).
+- **Snapshots:** listings created and removed between the two scrape dates are not seen. Both zones share these dates, so the licence mix is more reliable than the total number of new listings.
+- **No pre-freeze release:** both releases come after 1 Jan 2025, so we compare zones, not before and after. Equal entry rates do not prove the freeze had no effect, because without it the centre might have grown faster.
 
 ### References
 

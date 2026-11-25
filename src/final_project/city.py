@@ -43,7 +43,7 @@ class City:
 
     #checks whether bids list is empty or not, if bids is empty, returns an empty list
 
-    bids = pd.DataFrame(bids).sort_values("spread", ascending = False)
+    bids = pd.DataFrame(bids).sort_values("spread", ascending = False, kind = "stable") # kind = "stable" means that for bids with equal spread, then the bids keep the order they had before sorting(so collected in clear market).
 
     #converts bids into DataFrame, sorts by their spread in descending order
 

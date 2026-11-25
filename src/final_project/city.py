@@ -2,6 +2,9 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
+from final_project.place import Place
+from final_project.host import Host
+
 
 class City:
 

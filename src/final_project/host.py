@@ -33,6 +33,16 @@ class Host:
             self.profits += place.rate * place.occupancy
 
     def make_bids(self):
+        """
+                Make bids for neighbouring places the host can afford with its profits
+        
+                Returns
+                -------
+                bids : list of dict
+                    One dict per bid with the keys place_id, seller_id, buyer_id, spread and bid_price. This will be used by the city's
+                    approve_bids(bids)-method
+                    Empty list if no bids.
+        """
         # 1) opportunities = neighbours of all my places that i don't own (yet)
         opportunities = set()  # a set, so that a place next to two of my places only counts one time (sets have no duplicates)
         for pid in self.assets:
@@ -40,16 +50,6 @@ class Host:
         opportunities = opportunities - self.assets  # remove the ones i already own
 
         # 2) I bid on every opportunity, that I can afford
-        """
-        Make bids for neighbouring places the host can afford with its profits
-
-        Returns
-        -------
-        bids : list of dict
-            One dict per bid with the keys place_id, seller_id, buyer_id, spread and bid_price. This will be used by the city's
-            approve_bids(bids)-method
-            Empty list if no bids.
-        """
         bids = []
         for pid in opportunities:
             place = self.city.places[pid]

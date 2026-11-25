@@ -16,3 +16,26 @@ area_names = {0: "bottom-left", 1:"buttom-right", 2:"top-left", 3:"top-right"} #
 
 os.makedirs("reports", exist_ok=True) # For creating a folder to save the graphs later
 
+
+# From here we start the simulation
+
+
+city = City(size, area_rates)
+city.initialize
+
+price_growth = [] #avergae of latest price / first price after each month
+
+sales = [] #total number of sales happened in each month
+
+for month in range(months):
+    transacions = city.iterate()
+    sales.append(len(transacions))
+    
+    growth = []
+    for place in city.places:
+        latest_price = place.price[max(place.price)]
+        growth.append(latest_price/place.price[0])
+    price_growth.append(len(growth)/sum(growth))
+    
+
+

@@ -14,5 +14,5 @@ months = 180 # => 15 Years
 colors = {0: "#0080ff", 1: "#ff9100", 2:"#66ffff", 3:"#fff800"} #colors of the four areas
 area_names = {0: "bottom-left", 1:"buttom-right", 2:"top-left", 3:"top-right"} #names of the areas
 
-os.makedirs("reports", exist_ok=True) # Creates a file to svae the graphs
+os.makedirs("reports", exist_ok=True) # For creating a folder to save the graphs later
 

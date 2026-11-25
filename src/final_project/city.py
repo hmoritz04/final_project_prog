@@ -20,15 +20,15 @@ class City:
     #method inside the class City, generates a list of Place instances for each grid cell
     grid_size = self.size**2
 
-    for place in self.places:
-      place.setup()
-    #calls the method setup() for each place in self.places
+
 
     self.places = [Place(instance, instance, self) for instance in range(grid_size)]
     #assigns each grid cell a unique place_id and an initial owner with the same host_id
     #self is the reference to the City
     for place in self.places:
       place.setup()
+      
+    #calls the method setup() for each place in self.places
 
     self.hosts = [Host(place.place_id, place, self) for place in self.places]
 
@@ -67,58 +67,58 @@ class City:
 
     return approved_transactions
 
-    def execute_transactions(self, transactions):
-      for transaction in transactions:
-        buyer = self.hosts[transaction["buyer_id"]]
-        seller = self.hosts[transaction["seller_id"]]
-        place = self.places[transaction["place_id"]]
-        price = transaction[bid["price"]]
+  def execute_transactions(self, transactions):
+    for transaction in transactions:
+      buyer = self.hosts[transaction["buyer_id"]]
+      seller = self.hosts[transaction["seller_id"]]
+      place = self.places[transaction["place_id"]]
+      price = transaction["bid_price"]
 
-        #gets the informations necessary from the dictionary
-
-
-        buyer.profits -= price
-        seller.profits += price
-
-        #updates the profits of both sides
-
-        buyer.assets.add(place.place_id)
-        seller.assets.discard(place.place_id)
-        place.host_id = buyer.host_id
-
-        #adds the place's id to the buyer's assets, does the oppsite for the seller, updates the id of the place's host
+      #gets the informations necessary from the dictionary
 
 
+      buyer.profits -= price
+      seller.profits += price
+
+      #updates the profits of both sides
+
+      buyer.assets.add(place.place_id)
+      seller.assets.discard(place.place_id)
+      place.host_id = buyer.host_id
+
+      #adds the place's id to the buyer's assets, does the oppsite for the seller, updates the id of the place's host
 
 
-        place.price[self.step] = price
-
-        #adds a key (the step of the simulation), at self.step = t, the price of the place is places[place_id].price[t]
 
 
-    def clear_market(self):
-      bids = []
-      for host in self.hosts:
-        bids.extend(host.make_bids())
-      #adds the host's bids to the empty list
-      transactions = self.approve_bids(bids())
-      #approves each bid (returns only valid bids as a list of dicts)
+      place.price[self.step] = price
 
-      if transactions:
-        self.execute_transactions(transactions)
+      #adds a key (the step of the simulation), at self.step = t, the price of the place is places[place_id].price[t]
 
-      #checks if there are any transactions, if yes executes the transactions
 
-      return transactions
+  def clear_market(self):
+    bids = []
+    for host in self.hosts:
+      bids.extend(host.make_bids())
+    #adds the host's bids to the empty list
+    transactions = self.approve_bids(bids)
+    #approves each bid (returns only valid bids as a list of dicts)
 
-    def iterate(self):
+    if transactions:
+      self.execute_transactions(transactions)
 
-      self.step += 1
-      #self.step gets updated to the current step of the simulation
-      for place in self.places:
-        place.update_occupancy()
-      for host in self.hosts:
-        host.update_profits()
+    #checks if there are any transactions, if yes executes the transactions
 
-      return self.clear_market()
+    return transactions
+
+  def iterate(self):
+
+    self.step += 1
+    #self.step gets updated to the current step of the simulation
+    for place in self.places:
+      place.update_occupancy()
+    for host in self.hosts:
+      host.update_profits()
+
+    return self.clear_market()
 

@@ -57,13 +57,18 @@ class Host:
             # the sales price at that step. We want value for last(=max) key, ie. sales price for last step
 
             if self.profits >= ask_price:
+                bid_price = self.profits #Thats v0 (unmodified)
+                #bid_price = min (self.profits, ask_price * 1.1) # Thats v1 (changing the rule)
                 bids.append({
                     'place_id': pid,
                     'seller_id': place.host_id,  # current owner, not the original one
                     'buyer_id': self.host_id,
                     'spread': self.profits - ask_price,  # how much more than the asking price i offer (for the same place, then the city's approve_bids(bids)-method will simply let the host with highest spread and thus bid (also = richest) win)
-                    'bid_price': self.profits  # i bid all my money (which is a rule we could look into changing, since very unrealistic)
+                    'bid_price': bid_price  # i bid all my money (which is a rule we could look into changing, since very unrealistic)
                 })
 
         return bids
+    
+
+
     

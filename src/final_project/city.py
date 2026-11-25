@@ -1,6 +1,4 @@
 import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
 
 from final_project.place import Place
 from final_project.host import Host
@@ -17,9 +15,10 @@ class City:
     self.step = 0 #simulation starts at iteration zero
     self.places = [] #empty list, will store Place instances
     self.hosts = [] #empty list, will store Host instances
+    self.initialize()
 
 
-  def  initialize(self):
+  def initialize(self):
     #method inside the class City, generates a list of Place instances for each grid cell
     grid_size = self.size**2
 
@@ -30,7 +29,7 @@ class City:
     #self is the reference to the City
     for place in self.places:
       place.setup()
-      
+
     #calls the method setup() for each place in self.places
 
     self.hosts = [Host(place.place_id, place, self) for place in self.places]
@@ -41,32 +40,34 @@ class City:
     if not bids:
       return []
 
-    #checks whether bids list is empty or not, if bids is empty, returns an empty list
+    #returns an empty list if there are no bids
 
-    bids = pd.DataFrame(bids).sort_values("spread", ascending = False, kind = "stable") # kind = "stable" means that for bids with equal spread, then the bids keep the order they had before sorting(so collected in clear market).
 
-    #converts bids into DataFrame, sorts by their spread in descending order
+    bids = pd.DataFrame(bids).sort_values("spread", ascending=False, kind="stable") 
 
-    approved_transactions = []
-    non_available_buyer = set()
-    non_available_property = set()
-    #creates an empty list of approved_transactions, empty sets for available buyers and properties
-    #sets do not allow duplicates, which is useful to check whether a buyer or property is available or not
+    #converts bids into DataFrame, sorts by their spread in descending order,
+    #kind = "stable" keeps tied bids in the order they were collected
+
+    approved_transactions = [] 
+    unavailable_buyers = set()
+    unavailable_places = set()
+    #creates an empty list of approved_transactions, empty sets for unavailable buyers and places
+    #sets do not allow duplicates, which is useful to check whether a buyer or place is available or not
 
 
 
     for bid in bids.to_dict("records"):
       buyer_id = bid["buyer_id"]
       place_id = bid["place_id"]
-      if buyer_id in non_available_buyer or place_id in non_available_property:
+      if buyer_id in unavailable_buyers or place_id in unavailable_places:
         continue
-      #checks if the buyer and place are available or not, if either condition returns True, the bid is skipped
+      #skips the bid if the buyer has already bought or the place has already been sold this step
 
       approved_transactions.append(bid)
-      non_available_buyer.add(buyer_id)
-      non_available_property.add(place_id)
+      unavailable_buyers.add(buyer_id)
+      unavailable_places.add(place_id)
 
-      #adds the bid to the list of approved_transactions, and both the place's and buyer's id to the sets to check for uniqueness
+      #adds the bid to the list of approved_transactions, and both the place's and buyer's id to the sets to check for availability
 
     return approved_transactions
 
@@ -77,7 +78,7 @@ class City:
       place = self.places[transaction["place_id"]]
       price = transaction["bid_price"]
 
-      #gets the informations necessary from the dictionary
+      #gets the information necessary from the dictionary
 
 
       buyer.profits -= price
@@ -89,7 +90,7 @@ class City:
       seller.assets.discard(place.place_id)
       place.host_id = buyer.host_id
 
-      #adds the place's id to the buyer's assets, does the oppsite for the seller, updates the id of the place's host
+      #adds the place's id to the buyer's assets, does the opposite for the seller, updates the id of the place's host
 
 
 
@@ -105,7 +106,7 @@ class City:
       bids.extend(host.make_bids())
     #adds the host's bids to the empty list
     transactions = self.approve_bids(bids)
-    #approves each bid (returns only valid bids as a list of dicts)
+    #keeps only the approved bids (returns approved bids as a list of dicts)
 
     if transactions:
       self.execute_transactions(transactions)

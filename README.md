@@ -30,15 +30,23 @@ Since 1 January 2025, no new short-term-rental registration numbers (AMA) can be
 
 ## Verdict
 
-New listings entered the freeze zone at the same rate as the rest of Athens, but far more of them used tourism-business licences.
+New listings entered the freeze zone at the same rate as the rest of Athens. Fewer of them came in with an AMA than outside, but far more used a tourism-business licence (ESL), and 84% of those ESL listings belong to hosts with 6 or more listings. This suggests that professional hosts keep entering the centre through a licence the freeze does not cover.
 
+**1. New listings kept entering the centre**
 - Per 100 December listings, 15.4 new listings appeared in the freeze zone and 15.6 in the rest of Athens.
-- New listings with an AMA were slightly less common in the zone (11.3 vs 13.7 per 100). The data cannot show whether these numbers were issued before the freeze or legally after it.
-- New listings with an ESL (tourism-business licence, not covered by the freeze) were about seven times more common in the zone (2.9 vs 0.4 per 100): 18.6% of the zone's new listings against 2.7% outside.
-- Fewer listings left the zone (12.8 vs 15.4 per 100), so the zone grew more: about +2.6 listings per 100 against +0.2 outside.
-- New listings without a licence were equally rare in both zones (0.6 vs 0.7 per 100), so missing licences are not a way around the freeze specific to the zone.
+- Fewer listings left the zone (12.8 vs 15.4 per 100), so the zone grew more -> about +2.6 listings per 100 against +0.2 outside.
 
-In one sentence: the freeze limits new registration numbers, not new listings. New listings kept entering the centre at the same rate as elsewhere, and more of them came in with tourism-business licences.
+**2. Fewer came in with an AMA, far more with an ESL**
+- New listings with an AMA were slightly less common in the zone (11.3 vs 13.7 per 100). The data cannot show whether these numbers were issued before the freeze or legally after it. 10% of them reuse a licence that already existed in December (8% outside), so relisting explains only a small part.
+- New listings with an ESL (tourism-business licence, not covered by the freeze) were about seven times more common in the zone (2.9 vs 0.4 per 100): 18.6% of the zone's new listings against 2.7% outside.
+- This shifted the whole market: in December both zones had the same ESL share among all listings (3.2% vs 3.3%). By September it had risen to 6.2% in the zone and fallen to 2.6% outside.
+
+**3. The new ESL listings come mainly from professional hosts**
+- 84% of the zone's new ESL listings belong to hosts with 6 or more listings, against 55% of its new AMA listings. Only 4 of the 259 come from single-listing hosts.
+
+**4. Missing licences are not the way around the freeze**
+- New listings without a licence were equally rare in both zones (0.6 vs 0.7 per 100).
+
 
 ### New listings classification
 
@@ -79,12 +87,22 @@ Each Athens listing shows one legal ID in the `license` column. We classify it b
 
 Tourism businesses with an ESL do not receive an AMA. Listings with no licence or "Exempt" are kept as separate groups.
 
+### Host type
+
+`calculated_host_listings_count` gives the number of listings the host has in Athens at the time of the scrape. We group hosts into single (1 listing), small (2–5) and professional (6+). The cut-offs are our choice: 6+ listings is more than a private person plausibly manages alongside their own home. Each row is a listing, so the shares describe listings, not hosts: a host with 30 listings counts 30 times.
+
 **Limits:**
 - **Zone:** Inside Airbnb neighbourhoods do not follow district borders, and Airbnb shifts listing locations by up to 150 m. Some neighbourhoods counted as "Rest of Athens" (e.g. Akropoli, Zappeio) are probably inside the frozen districts, which makes the two zones look more alike.
 - **New by ID:** a listing hidden in December and active again in September counts as new, and one hidden in September counts as having left. December is low season and September high season, which makes this more likely, but both zones share the same dates.
 - **Licence:** self-reported by hosts. An AMA does not show when it was issued, so new listings with an AMA in the zone may use pre-freeze numbers or legal new ones (change of owner or manager).
 - **Snapshots:** listings created and removed between the two scrape dates are not seen. Both zones share these dates, so the licence mix is more reliable than the total number of new listings.
 - **No pre-freeze release:** both releases come after 1 Jan 2025, so we compare zones, not before and after. Equal entry rates do not prove the freeze had no effect, because without it the centre might have grown faster.
+- **Host type:** an ESL is a business licence, so its holders are likely to be larger hosts anyway.
+- **Graph:** MAG is also a tourism-business licence, but it is shown separately in graph3 because only ESL rises in the zone.
+
+
+### Limitations
+
 
 ### References
 

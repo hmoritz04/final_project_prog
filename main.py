@@ -118,7 +118,7 @@ plt.close(fig)
 
 owners = 0
 for host in city.hosts:
-    if len(host.assets) > 0: #becuase host still owns at least one place
+    if len(host.assets) > 0: # becuase host still owns at least one place
         owners += 1
 
 

@@ -80,3 +80,48 @@ plt.close(fig)
 
 
 #Graph 2: Shows how much the prices went up
+
+years = [mon / 12 for mon in range(1,months + 1)] # convert months to years (for x-axis)
+
+fig,ax = plt.subplots(figsize=(10,5))
+ax.plot(years,price_growth,color=colors[0],linewidth=2)
+
+#To make sure that the final value will be written to the end of the line
+ax.annotate(f"{price_growth[-1]:.1f}x", xy = (years[-1],price_growth[-1]), xytext = (5,0), textcoords="offset points", va="counter")
+
+ax.set_yscale("log")
+ax.set_ylim(0.9,60)
+ax.set_yticks([1,2,5,10,20,50])
+ax.set_yticklabels(["1x","2x","5x","10x","20x","50x"])
+
+# Here we decide, which bidding rule will be used
+
+if rule_version == "v0":
+    rule_text ="josts bid all their profits"
+else:
+    rule_text ="hosts bid at most 10% above the asking price"
+    
+
+ax.set_title(f"Average sale price compared to first price({rule_text})")
+ax.set_xlabel("Years")
+ax.set_ylabel("Latest sale price / first price")
+ax.grid(axis="y", color = "#d9d9d9") #for lighting up the horizontal lines to read the values
+
+ax.spines[["top","right"]].set_visible(False)
+fig.tight_layout()
+fig.savefig(f"reports/graph2_{rule_version}.png",dpi = 150) #=> saves the graphs as graph2_v0.png or graph2_v1.png
+
+plt.close(fig)
+
+
+#short summary output
+
+owners = 0
+for host in city.hosts:
+    if len(host.assets) > 0: #becuase host still owns at least one place
+        owners += 1
+
+
+print("Done:", city.step, "months, rule", rule_version)
+print("Hosts that are still owner of a place:", owners, "of", len(city.hosts))
+print("Total sales: ", sum(sales))

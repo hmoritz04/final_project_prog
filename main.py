@@ -10,7 +10,7 @@ random.seed(42) #to get the same results every time
 # rule_version tells us which rule is active in class host: "v0" is the original, "v1" is modified
 # Remember to change if we change the rule in host.py!!!!
 
-rule_version = "v1"
+rule_version = "v0"
 
 size = 10
 area_rates = {0:(100, 200), 1:(50, 250), 2:(250,350), 3:(150,450)} #nightly rate of each area

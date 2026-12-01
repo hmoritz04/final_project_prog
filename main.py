@@ -26,7 +26,7 @@ os.makedirs("reports", exist_ok=True) # For creating a folder to save the graphs
 
 
 city = City(size, area_rates)
-city.initialize() #creates the 100 places and their 100 hosts
+
 
 price_growth = [] #average of latest price / first price after each month
 

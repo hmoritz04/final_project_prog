@@ -111,5 +111,5 @@ Tourism businesses with an ESL do not receive an AMA. Listings with no licence o
 - AADE (2022-07). *Short-term rental via digital platforms – core obligations*. Used for: tourism businesses receive no AMA. https://aade.gr/sites/default/files/2022-07/STR%20via%20DG_CORE%20OBLIGATIONS.pdf (accessed 2026-11-24)
 - Greek Law 5162/2024, Art. 29 (Government Gazette A' 198, 2024-12-05), adding Art. 111 para. 2A to Law 4446/2016. https://aade.gr/sites/default/files/2025-01/198_5162.pdf
 - AADE (2025-02). *Consolidated Art. 111 of Law 4446/2016*. https://aade.gr/sites/default/files/2025-02/aade_arthro_111_kwdikop_18_2v1.pdf
-- Joint Ministerial Decision 225563 ΕΞ 2025 (Government Gazette B' 7200/2025), extending the freeze to 2026-12-31. VERIFY: URL
-- Greek Law 5313/2026, Art. 5 (Government Gazette A' 102, 2026-06-25). VERIFY: URL
+- Joint Ministerial Decision 225563 ΕΞ 2025 (Government Gazette B' 7200/2025), extending the freeze to 2026-12-31.
+- Greek Law 5313/2026, Art. 5 (Government Gazette A' 102, 2026-06-25).

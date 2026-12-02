@@ -11,6 +11,9 @@ Programming I (21960), UPF. Final Project.
 | livmagaard-oss | Liv Magård |
 | hmoritz04 | Hendrik Moritz |
 
+## Branches and pull requests
+We decided to keep branch part1 and branch part2, so they remain visible in the Graph together with the pull requests
+
 ## Part 2 – Data-Driven Analysis
 
 ### Datasets
